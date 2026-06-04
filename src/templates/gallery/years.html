@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 py-16">
+    <h1 class="text-4xl font-bold mb-8">Χρονιές</h1>
+    {% for decade in decades %}
+    <div class="mb-8">
+        <h2 class="text-2xl font-semibold mb-4">{{ decade.decade_label }}</h2>
+        <div class="flex flex-wrap gap-4">
+            {% for year in decade.years %}
+            <a href="/gallery/decade/{{ decade.id | default(value='') }}/year/{{ year }}" class="bg-white shadow-md rounded-lg px-6 py-4 text-center hover:shadow-lg hover:text-accent transition card-hover min-w-[100px]">
+                <span class="text-xl font-bold">{{ year }}</span>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

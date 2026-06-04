@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<!-- Hero Section -->
+<div class="relative h-[80vh] flex items-center justify-center overflow-hidden" style="background: #1a1a1a;">
+    {% if hero_image %}
+    <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('{{ hero_image }}'); opacity: 0.6;"></div>
+    {% endif %}
+    <div class="relative z-10 text-center px-4">
+        <h1 class="text-5xl md:text-6xl font-bold mb-4 {{ hero_font }}" style="color: {{ hero_text_color }}; font-size: {{ hero_font_size }};">
+            {{ hero_text }}
+        </h1>
+        <p class="text-xl md:text-2xl text-gray-300 italic">Photo Blog & Gallery</p>
+    </div>
+    <div class="absolute bottom-8 left-0 right-0 text-center">
+        <span class="text-white/60 text-sm tracking-[0.3em] animate-pulse">▼</span>
+    </div>
+</div>
+
+<!-- Ticker -->
+<div class="bg-accent text-white py-2 text-center text-sm tracking-[0.2em] overflow-hidden">
+    <span class="inline-block whitespace-nowrap animate-marquee">HARVEST&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp;RECOLTE&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp;ΣΥΓΚΟΜΙΔΗ</span>
+</div>
+
+<style>
+@keyframes marquee {
+    0% { transform: translateX(100vw); }
+    100% { transform: translateX(-100%); }
+}
+.animate-marquee { animation: marquee 20s linear infinite; }
+</style>
+
+<!-- Latest Posts -->
+<section class="max-w-7xl mx-auto px-4 py-16">
+    <h2 class="text-3xl font-bold mb-8 text-center">Τελευταίες δημοσιεύσεις</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {% for post in latest_posts %}
+        <a href="/blog/{{ post.id }}" class="group">
+            <div class="bg-white rounded-lg overflow-hidden shadow-md card-hover transition">
+                {% if post.cover_image_url %}
+                <div class="h-48 bg-cover bg-center" style="background-image: url('{{ post.cover_image_url }}');"></div>
+                {% else %}
+                <div class="h-48 bg-gray-200 flex items-center justify-center text-gray-400"><i class="fas fa-image text-4xl"></i></div>
+                {% endif %}
+                <div class="p-4">
+                    <h3 class="font-semibold text-lg group-hover:text-accent transition">{{ post.title }}</h3>
+                    <p class="text-sm text-gray-500 mt-2">{{ post.created_at }}</p>
+                </div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

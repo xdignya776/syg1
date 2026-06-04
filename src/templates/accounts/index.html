@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-md mx-auto px-4 py-16">
+    <h1 class="text-3xl font-bold mb-8 text-center">Λογαριασμός</h1>
+    {% if user %}
+    <div class="bg-white p-6 rounded-lg shadow-md">
+        <div class="text-center mb-6">
+            {% if user.avatar_url %}
+            <img src="{{ user.avatar_url }}" class="w-20 h-20 rounded-full mx-auto mb-4 object-cover">
+            {% else %}
+            <div class="w-20 h-20 rounded-full bg-gray-200 mx-auto mb-4 flex items-center justify-center"><i class="fas fa-user text-2xl text-gray-500"></i></div>
+            {% endif %}
+            <h2 class="text-xl font-semibold">{{ user.username }}</h2>
+            <p class="text-gray-500">{{ user.email }}</p>
+        </div>
+        <div class="space-y-3">
+            <a href="/accounts/profile" class="block w-full text-center bg-gray-100 text-gray-700 py-2 rounded hover:bg-gray-200 transition"><i class="fas fa-edit"></i> Επεξεργασία προφίλ</a>
+            {% if user.is_admin %}
+            <a href="/admin" class="block w-full text-center bg-accent text-white py-2 rounded hover:bg-red-800 transition"><i class="fas fa-cog"></i> Διαχείριση</a>
+            {% endif %}
+            <a href="/accounts/logout" class="block w-full text-center bg-red-100 text-red-700 py-2 rounded hover:bg-red-200 transition"><i class="fas fa-sign-out-alt"></i> Αποσύνδεση</a>
+        </div>
+    </div>
+    {% else %}
+    <div class="text-center">
+        <p class="text-gray-600 mb-8">Συνδεθείτε ή δημιουργήστε λογαριασμό.</p>
+        <div class="space-y-4">
+            <a href="/accounts/login" class="block w-full bg-accent text-white py-3 rounded text-center hover:bg-red-800 transition">Σύνδεση</a>
+            <a href="/accounts/register" class="block w-full bg-gray-100 text-gray-700 py-3 rounded text-center hover:bg-gray-200 transition">Εγγραφή</a>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

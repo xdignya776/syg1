@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 py-16">
+    <div class="mb-8">
+        <a href="/gallery/decade/{{ decade.id | default(value='') }}" class="text-accent hover:underline text-sm">&larr; Επιστροφή</a>
+        <h1 class="text-4xl font-bold mt-2">{{ decade_label }} — {{ year }}</h1>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        {% for photo in photos %}
+        <div class="group cursor-pointer" onclick="openLightbox('{{ photo.id }}')">
+            <div class="aspect-square bg-cover bg-center rounded-lg shadow-md card-hover transition" style="background-image: url('{{ photo.thumbnail_url | default(value=photo.image_url) }}');"></div>
+            {% if photo.caption %}
+            <p class="text-sm text-gray-600 mt-1 text-center">{{ photo.caption }}</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

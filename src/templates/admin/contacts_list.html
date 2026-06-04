@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-5xl mx-auto px-4 py-16">
+    <h1 class="text-3xl font-bold mb-8">Μηνύματα</h1>
+    <div class="bg-white rounded-lg shadow-md overflow-hidden">
+        <table class="w-full">
+            <thead class="bg-gray-50">
+                <tr>
+                    <th class="text-left px-4 py-3 text-sm font-medium text-gray-500">Όνομα</th>
+                    <th class="text-left px-4 py-3 text-sm font-medium text-gray-500">Email</th>
+                    <th class="text-left px-4 py-3 text-sm font-medium text-gray-500">Θέμα</th>
+                    <th class="text-left px-4 py-3 text-sm font-medium text-gray-500">Ημ/νία</th>
+                    <th class="text-center px-4 py-3 text-sm font-medium text-gray-500">Κατάσταση</th>
+                    <th class="text-right px-4 py-3 text-sm font-medium text-gray-500">Ενέργεια</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200">
+                {% for item in items %}
+                <tr class="hover:bg-gray-50 {% if not item.is_read %}font-semibold bg-red-50{% endif %}">
+                    <td class="px-4 py-3">{{ item.name }}</td>
+                    <td class="px-4 py-3 text-sm">{{ item.email }}</td>
+                    <td class="px-4 py-3 text-sm">{{ item.subject }}</td>
+                    <td class="px-4 py-3 text-sm text-gray-500">{{ item.created_at }}</td>
+                    <td class="px-4 py-3 text-center">
+                        {% if item.is_read %}
+                        <span class="text-green-600 text-xs"><i class="fas fa-check-circle"></i></span>
+                        {% else %}
+                        <span class="text-accent text-xs"><i class="fas fa-envelope"></i></span>
+                        {% endif %}
+                    </td>
+                    <td class="px-4 py-3 text-right">
+                        {% if not item.is_read %}
+                        <a href="/admin/contacts/{{ item.id }}/read" class="text-accent hover:underline text-sm">Ανάγνωση</a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

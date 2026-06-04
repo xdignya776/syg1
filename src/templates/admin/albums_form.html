@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-3xl mx-auto px-4 py-16">
+    <h1 class="text-3xl font-bold mb-8">Νέο άλμπουμ</h1>
+    <form method="POST" class="bg-white p-6 rounded-lg shadow-md space-y-4">
+        <div>
+            <label class="block text-sm font-medium mb-1">Τίτλος</label>
+            <input type="text" name="title" required class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-accent">
+        </div>
+        <div>
+            <label class="block text-sm font-medium mb-1">Περιγραφή</label>
+            <textarea name="description" rows="3" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-accent"></textarea>
+        </div>
+        <div>
+            <label class="block text-sm font-medium mb-1">Δεκαετία</label>
+            <select name="decade_id" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-accent">
+                <option value="">—</option>
+                {% for decade in decades %}
+                <option value="{{ decade.id }}">{{ decade.label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label class="block text-sm font-medium mb-1">Τύπος</label>
+            <select name="gallery_type" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-accent">
+                <option value="photographs">Φωτογραφίες</option>
+                <option value="images">Εικόνες</option>
+            </select>
+        </div>
+        <button type="submit" class="bg-accent text-white px-6 py-2 rounded hover:bg-red-800 transition">Αποθήκευση</button>
+    </form>
+</div>
+{% endblock %}

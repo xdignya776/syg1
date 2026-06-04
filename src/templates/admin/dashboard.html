@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 py-16">
+    <h1 class="text-3xl font-bold mb-8">Πίνακας Διαχείρισης</h1>
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-12">
+        <div class="bg-white p-4 rounded-lg shadow-md text-center">
+            <div class="text-3xl font-bold text-accent">{{ stats.total_posts }}</div>
+            <div class="text-sm text-gray-500">Δημοσιεύσεις</div>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow-md text-center">
+            <div class="text-3xl font-bold text-accent">{{ stats.total_albums }}</div>
+            <div class="text-sm text-gray-500">Άλμπουμ</div>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow-md text-center">
+            <div class="text-3xl font-bold text-accent">{{ stats.total_photos }}</div>
+            <div class="text-sm text-gray-500">Φωτογραφίες</div>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow-md text-center">
+            <div class="text-3xl font-bold text-accent">{{ stats.total_contacts }}</div>
+            <div class="text-sm text-gray-500">Μηνύματα</div>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow-md text-center {% if stats.unread_contacts > 0 %}ring-2 ring-accent{% endif %}">
+            <div class="text-3xl font-bold text-accent">{{ stats.unread_contacts }}</div>
+            <div class="text-sm text-gray-500">Μη αναγνωσμένα</div>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow-md text-center">
+            <div class="text-3xl font-bold text-accent">{{ stats.total_comments }}</div>
+            <div class="text-sm text-gray-500">Σχόλια</div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <a href="/admin/posts" class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition card-hover">
+            <i class="fas fa-newspaper text-2xl text-accent mb-3"></i>
+            <h3 class="font-semibold text-lg">Δημοσιεύσεις</h3>
+            <p class="text-sm text-gray-500">Διαχείριση άρθρων ιστολογίου</p>
+        </a>
+        <a href="/admin/albums" class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition card-hover">
+            <i class="fas fa-images text-2xl text-accent mb-3"></i>
+            <h3 class="font-semibold text-lg">Άλμπουμ</h3>
+            <p class="text-sm text-gray-500">Διαχείριση άλμπουμ φωτογραφιών</p>
+        </a>
+        <a href="/admin/contacts" class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition card-hover">
+            <i class="fas fa-envelope text-2xl text-accent mb-3"></i>
+            <h3 class="font-semibold text-lg">Μηνύματα</h3>
+            <p class="text-sm text-gray-500">Προβολή μηνυμάτων επικοινωνίας</p>
+        </a>
+    </div>
+</div>
+{% endblock %}

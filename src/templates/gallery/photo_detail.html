@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-5xl mx-auto px-4 py-16">
+    <div class="mb-4">
+        <a href="/gallery/{{ album_id }}" class="text-accent hover:underline text-sm">&larr; Επιστροφή στο άλμπουμ</a>
+    </div>
+    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+        <img src="{{ photo.image_url }}" alt="{{ photo.caption | default(value='') }}" class="w-full">
+        <div class="p-6">
+            {% if photo.caption %}
+            <h2 class="text-xl font-semibold mb-2">{{ photo.caption }}</h2>
+            {% endif %}
+            {% if photo.description %}
+            <p class="text-gray-600 mb-4">{{ photo.description }}</p>
+            {% endif %}
+            <a href="{{ photo.raw_url | default(value=photo.image_url) }}" download class="bg-accent text-white px-4 py-2 rounded text-sm hover:bg-red-800 transition inline-block"><i class="fas fa-download"></i> Λήψη πρωτοτύπου</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

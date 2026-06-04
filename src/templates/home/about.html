@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-3xl mx-auto px-4 py-16">
+    <h1 class="text-4xl font-bold mb-8">Σχετικά</h1>
+    <div class="prose max-w-none text-gray-700 leading-relaxed">
+        <p class="text-lg">Το <strong>Συγκομιδή</strong> είναι ένα photo blog & gallery που φιλοξενεί φωτογραφίες, εικόνες και κείμενα.</p>
+        <p>Εδώ θα βρείτε συλλογές φωτογραφιών οργανωμένες ανά δεκαετία, καθώς και άρθρα με κείμενο, ήχο και βίντεο.</p>
+    </div>
+    <div class="mt-12 p-6 bg-white rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold mb-4">Επικοινωνία</h2>
+        <form method="POST" action="/contact" class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium mb-1">Όνομα</label>
+                <input type="text" name="name" required class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-accent">
+            </div>
+            <div>
+                <label class="block text-sm font-medium mb-1">Email</label>
+                <input type="email" name="email" required class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-accent">
+            </div>
+            <div>
+                <label class="block text-sm font-medium mb-1">Θέμα</label>
+                <input type="text" name="subject" required class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-accent">
+            </div>
+            <div>
+                <label class="block text-sm font-medium mb-1">Μήνυμα</label>
+                <textarea name="message" rows="5" required class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-accent"></textarea>
+            </div>
+            <button type="submit" class="bg-accent text-white px-6 py-2 rounded hover:bg-red-800 transition">Αποστολή</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

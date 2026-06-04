@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-5xl mx-auto px-4 py-16">
+    <h1 class="text-3xl font-bold mb-8">Φωτογραφίες Άλμπουμ</h1>
+    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+        {% for item in items %}
+        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+            <div class="aspect-square bg-cover bg-center" style="background-image: url('{{ item.image_url }}');"></div>
+            {% if item.caption %}
+            <p class="text-xs text-gray-600 p-2">{{ item.caption }}</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% if items | length == 0 %}
+    <p class="text-center text-gray-500 py-12">Δεν υπάρχουν φωτογραφίες σε αυτό το άλμπουμ.</p>
+    {% endif %}
+</div>
+{% endblock %}

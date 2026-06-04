@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-3xl mx-auto px-4 py-16">
+    <h1 class="text-3xl font-bold mb-8">{% if item %}Επεξεργασία{% else %}Νέα{% endif %} δημοσίευση</h1>
+    <form method="POST" class="bg-white p-6 rounded-lg shadow-md space-y-4">
+        <div>
+            <label class="block text-sm font-medium mb-1">Τίτλος</label>
+            <input type="text" name="title" value="{{ item.title | default(value='') }}" required class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-accent">
+        </div>
+        <div>
+            <label class="block text-sm font-medium mb-1">Περιεχόμενο (HTML)</label>
+            <textarea name="body" rows="12" required class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-accent font-mono text-sm">{{ item.body | default(value='') }}</textarea>
+        </div>
+        <div>
+            <label class="block text-sm font-medium mb-1">YouTube URL (προαιρετικό)</label>
+            <input type="text" name="youtube_url" value="{{ item.youtube_url | default(value='') }}" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-accent">
+        </div>
+        <button type="submit" class="bg-accent text-white px-6 py-2 rounded hover:bg-red-800 transition">Αποθήκευση</button>
+    </form>
+</div>
+{% endblock %}

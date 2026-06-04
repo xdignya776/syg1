@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Συγκομιδή — Photo Blog & Gallery">
+    <title>{{ title }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans JP', sans-serif; background: #faf9f6; color: #1a1a1a; }
+        h1, h2, h3, h4 { font-family: 'Crimson Pro', serif; }
+        .hero-font-crimson-pro { font-family: 'Crimson Pro', serif; }
+        .hero-font-playfair { font-family: 'Playfair Display', serif; }
+        .hero-font-roboto-mono { font-family: 'Roboto Mono', monospace; }
+        .text-accent { color: #d32f2f; }
+        .bg-accent { background-color: #d32f2f; }
+        .bg-accent:hover { background-color: #b71c1c; }
+        .border-accent { border-color: #d32f2f; }
+        .navbar { background: rgba(250, 249, 246, 0.95); backdrop-filter: blur(10px); }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.1); }
+        .lightbox { background: rgba(0,0,0,0.92); }
+        .pagination a:hover { background: #d32f2f; color: white; }
+        @media (max-width: 768px) { .mobile-menu { display: none; } .mobile-menu.open { display: block; } }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar fixed top-0 left-0 right-0 z-50 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <a href="/" class="text-2xl font-bold text-accent" style="font-family: 'Crimson Pro', serif;">Συγκομιδή</a>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="/" class="{% if current_page == 'home' %}text-accent{% else %}text-gray-700{% endif %} hover:text-accent transition">Αρχική</a>
+                    <a href="/blog" class="{% if current_page == 'blog' %}text-accent{% else %}text-gray-700{% endif %} hover:text-accent transition">Ιστολόγιο</a>
+                    <a href="/gallery/photographs" class="{% if current_page == 'gallery' %}text-accent{% else %}text-gray-700{% endif %} hover:text-accent transition">Φωτογραφίες</a>
+                    <a href="/gallery/images" class="{% if current_page == 'gallery' %}text-accent{% else %}text-gray-700{% endif %} hover:text-accent transition">Εικόνες</a>
+                    <a href="/contact" class="{% if current_page == 'contact' %}text-accent{% else %}text-gray-700{% endif %} hover:text-accent transition">Επικοινωνία</a>
+                    <button id="searchBtn" class="text-gray-600 hover:text-accent transition"><i class="fas fa-search"></i></button>
+                    {% if user %}
+                    <a href="/accounts" class="text-gray-600 hover:text-accent transition"><i class="fas fa-user"></i></a>
+                    {% else %}
+                    <a href="/accounts/login" class="text-gray-600 hover:text-accent transition"><i class="fas fa-sign-in-alt"></i></a>
+                    {% endif %}
+                </div>
+                <button id="mobileMenuBtn" class="md:hidden text-gray-700"><i class="fas fa-bars text-xl"></i></button>
+            </div>
+            <div id="mobileMenu" class="mobile-menu pb-4">
+                <a href="/" class="block py-2 text-gray-700 hover:text-accent">Αρχική</a>
+                <a href="/blog" class="block py-2 text-gray-700 hover:text-accent">Ιστολόγιο</a>
+                <a href="/gallery/photographs" class="block py-2 text-gray-700 hover:text-accent">Φωτογραφίες</a>
+                <a href="/gallery/images" class="block py-2 text-gray-700 hover:text-accent">Εικόνες</a>
+                <a href="/contact" class="block py-2 text-gray-700 hover:text-accent">Επικοινωνία</a>
+                {% if user %}
+                <a href="/accounts" class="block py-2 text-gray-700 hover:text-accent">Λογαριασμός</a>
+                {% else %}
+                <a href="/accounts/login" class="block py-2 text-gray-700 hover:text-accent">Σύνδεση</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Modal -->
+    <div id="searchModal" class="fixed inset-0 z-[60] hidden lightbox flex items-start justify-center pt-24">
+        <div class="bg-white rounded-lg w-full max-w-lg mx-4 p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-semibold">Αναζήτηση</h3>
+                <button id="closeSearchBtn" class="text-gray-500 hover:text-gray-700"><i class="fas fa-times"></i></button>
+            </div>
+            <input
+                type="text"
+                id="searchInput"
+                class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:border-accent"
+                placeholder="Αναζήτηση..."
+                hx-get="/search/autocomplete"
+                hx-trigger="keyup changed delay:300ms"
+                hx-target="#searchResults"
+                name="q"
+            />
+            <div id="searchResults" class="mt-4"></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="pt-16">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 mt-16">
+        <div class="max-w-7xl mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h4 class="text-white text-lg font-semibold mb-4">Συγκομιδή</h4>
+                    <p class="text-sm">Photo Blog & Gallery</p>
+                </div>
+                <div>
+                    <h4 class="text-white text-lg font-semibold mb-4">Πλοήγηση</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="/about" class="hover:text-white transition">Σχετικά</a></li>
+                        <li><a href="/privacy" class="hover:text-white transition">Πολιτική Απορρήτου</a></li>
+                        <li><a href="/terms" class="hover:text-white transition">Όροι Χρήσης</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white text-lg font-semibold mb-4">Επικοινωνία</h4>
+                    <a href="/contact" class="text-sm hover:text-white transition">Φόρμα επικοινωνίας</a>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-sm">
+                &copy; {{ now() | date(format="%Y") }} Συγκομιδή. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn')?.addEventListener('click', function() {
+            document.getElementById('mobileMenu').classList.toggle('open');
+        });
+
+        // Search modal
+        document.getElementById('searchBtn')?.addEventListener('click', function() {
+            document.getElementById('searchModal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('searchInput')?.focus(), 100);
+        });
+        document.getElementById('closeSearchBtn')?.addEventListener('click', function() {
+            document.getElementById('searchModal').classList.add('hidden');
+        });
+        document.getElementById('searchModal')?.addEventListener('click', function(e) {
+            if (e.target === this) this.classList.add('hidden');
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') document.getElementById('searchModal')?.classList.add('hidden');
+        });
+
+        // HTMX search
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') document.getElementById('searchModal')?.classList.add('hidden');
+        });
+    </script>
+    <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+</body>
+</html>

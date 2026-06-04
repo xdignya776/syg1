@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 py-16">
+    <h1 class="text-4xl font-bold mb-8">Φωτογραφίες</h1>
+
+    {% if decades | length > 0 %}
+    <div class="flex flex-wrap gap-2 mb-8">
+        <a href="/gallery/photographs" class="bg-accent text-white px-4 py-2 rounded-full text-sm">Όλες</a>
+        {% for decade in decades %}
+        <a href="/gallery/decade/{{ decade.id }}" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-full text-sm hover:bg-gray-300 transition">{{ decade.label }}</a>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {% for album in albums %}
+        <a href="/gallery/{{ album.id }}" class="group">
+            <div class="bg-white rounded-lg overflow-hidden shadow-md card-hover transition">
+                {% if album.cover_image_url %}
+                <div class="h-56 bg-cover bg-center" style="background-image: url('{{ album.cover_image_url }}');"></div>
+                {% else %}
+                <div class="h-56 bg-gray-200 flex items-center justify-center text-gray-400"><i class="fas fa-images text-4xl"></i></div>
+                {% endif %}
+                <div class="p-4">
+                    <h3 class="font-semibold text-lg group-hover:text-accent transition">{{ album.title }}</h3>
+                    {% if album.description %}
+                    <p class="text-sm text-gray-500 mt-1">{{ album.description }}</p>
+                    {% endif %}
+                    <p class="text-xs text-gray-400 mt-2">{{ album.photo_count }} φωτογραφίες</p>
+                </div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+    {% if albums | length == 0 %}
+    <p class="text-center text-gray-500 py-12">Δεν υπάρχουν άλμπουμ ακόμα.</p>
+    {% endif %}
+</div>
+{% endblock %}
