@@ -1,0 +1,8 @@
+target
+.git
+.gitignore
+Dockerfile
+fly.toml
+**/*.log
+**/*.tmp
+**/*.env
